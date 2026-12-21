@@ -1,0 +1,14 @@
+name = "leadflow-ai"
+pages_build_output_dir = "public"
+compatibility_date = "2026-12-01"
+
+[ai]
+binding = "AI"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "leadflow-db"
+database_id = "d5491aab-29ca-4b0d-a575-40dcaa5da7a5"
+
+# Optional: set WEBHOOK_URL as an environment variable in the Cloudflare dashboard
+# to forward every lead to n8n, Make or Zapier.

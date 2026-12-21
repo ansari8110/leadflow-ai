@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LeadFlow AI | Instant AI replies to every website lead</title>
+  <meta name="description" content="Demo of an AI lead automation: a website enquiry is classified, answered by AI in seconds and saved to a leads dashboard. Built on Cloudflare Pages, Workers AI and D1.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="logo" href="/">⚡ LeadFlow AI</a>
+      <nav><a href="/">Try it</a><a href="/dashboard">Leads dashboard</a><a href="https://github.com/ansari8110/leadflow-ai" target="_blank" rel="noopener">Code</a></nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow">AI automation demo</p>
+      <h1>Every website lead gets a personal reply in seconds, not hours.</h1>
+      <p class="lead">Fill in the form as if you were a customer of <strong>BrightPath Interiors</strong>, a sample interior design studio. The automation reads your message, tags its intent and priority, writes a tailored reply with AI, and saves everything to the leads dashboard.</p>
+      <ol class="flow" aria-label="How the automation works">
+        <li><span>1</span>Lead submits form</li>
+        <li><span>2</span>AI classifies intent and urgency</li>
+        <li><span>3</span>AI drafts a personal reply</li>
+        <li><span>4</span>Lead saved to the dashboard</li>
+      </ol>
+    </section>
+
+    <section class="grid">
+      <form id="lead-form" class="card" novalidate>
+        <h2>Send an enquiry</h2>
+        <label>Your name<input name="name" required maxlength="60" autocomplete="name" placeholder="Aditi Sharma"></label>
+        <label>Email<input name="email" type="email" required maxlength="100" autocomplete="email" placeholder="aditi@example.com"></label>
+        <label>What do you need?
+          <select name="service">
+            <option>Full home interior</option>
+            <option>Modular kitchen</option>
+            <option>Office interior</option>
+            <option>Single room makeover</option>
+            <option>Not sure yet</option>
+          </select>
+        </label>
+        <label>Budget
+          <select name="budget">
+            <option>Under ₹2 lakh</option>
+            <option selected>₹2 to 5 lakh</option>
+            <option>₹5 to 15 lakh</option>
+            <option>Above ₹15 lakh</option>
+          </select>
+        </label>
+        <label>Message<textarea name="message" required maxlength="800" rows="4" placeholder="We just bought a 2BHK in Pune and want it ready before March. Can you share ideas and pricing?"></textarea></label>
+        <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="note">Demo only. Use a fake email if you like. No email is actually sent.</p>
+        <p id="form-error" class="error" role="alert"></p>
+        <button id="submit-btn" class="btn" type="submit">Send enquiry</button>
+      </form>
+
+      <div class="card result" id="result" aria-live="polite">
+        <h2>What the automation does</h2>
+        <div id="result-body" class="placeholder">
+          <p>Submit the form and you'll see the AI's work here:</p>
+          <ul>
+            <li>🏷️ Intent and priority tags</li>
+            <li>📝 A short summary for the sales team</li>
+            <li>✉️ The personalised reply email</li>
+            <li>⏱️ How long it took</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card usecases">
+      <h2>Where businesses use this</h2>
+      <div class="uc-grid">
+        <div><strong>🏠 Interior and real estate</strong><p>Reply to property and design enquiries before competitors do.</p></div>
+        <div><strong>🦷 Clinics</strong><p>Answer appointment questions and flag urgent cases.</p></div>
+        <div><strong>🎓 Coaching institutes</strong><p>Send course details and fees to every student enquiry.</p></div>
+        <div><strong>🛠️ Agencies</strong><p>Qualify leads by budget and send hot ones to sales on Slack.</p></div>
+      </div>
+      <p class="muted">This demo runs fully on Cloudflare's free tier. The <a href="https://github.com/ansari8110/leadflow-ai/tree/main/n8n" target="_blank" rel="noopener">n8n version</a> in the repo adds Google Sheets, Gmail and Slack for client projects.</p>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p>Built by <a href="https://github.com/ansari8110" target="_blank" rel="noopener">Mohd Faisal Ansari</a> · Cloudflare Pages, Pages Functions, Workers AI and D1 · BrightPath Interiors is a fictional business.</p>
+  </footer>
+  <script src="app.js" defer></script>
+</body>
+</html>

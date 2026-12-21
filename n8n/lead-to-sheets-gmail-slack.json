@@ -1,0 +1,86 @@
+{
+  "name": "LeadFlow AI: lead to Google Sheets, Gmail and Slack",
+  "nodes": [
+    {
+      "parameters": { "httpMethod": "POST", "path": "leadflow", "responseMode": "onReceived", "options": {} },
+      "name": "Lead webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 300],
+      "webhookId": "leadflow"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": { "__rl": true, "mode": "url", "value": "PASTE_YOUR_GOOGLE_SHEET_URL" },
+        "sheetName": { "__rl": true, "mode": "name", "value": "Leads" },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Date": "={{ $now.toISO() }}",
+            "Name": "={{ $json.body.name }}",
+            "Email": "={{ $json.body.email }}",
+            "Service": "={{ $json.body.service }}",
+            "Budget": "={{ $json.body.budget }}",
+            "Intent": "={{ $json.body.intent }}",
+            "Priority": "={{ $json.body.priority }}",
+            "Score": "={{ $json.body.lead_score }}",
+            "Summary": "={{ $json.body.summary }}"
+          }
+        },
+        "options": {}
+      },
+      "name": "Add row to Google Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [260, 200]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Lead webhook').item.json.body.email }}",
+        "subject": "={{ $('Lead webhook').item.json.body.reply_subject }}",
+        "emailType": "text",
+        "message": "={{ $('Lead webhook').item.json.body.reply_body }}",
+        "options": {}
+      },
+      "name": "Send AI reply with Gmail",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [520, 200]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "typeValidation": "strict" },
+          "conditions": [
+            { "leftValue": "={{ $json.body.priority }}", "rightValue": "High", "operator": { "type": "string", "operation": "equals" } }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "name": "High priority?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [260, 420]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": { "__rl": true, "mode": "name", "value": "#sales" },
+        "text": "=🔥 Hot lead: {{ $json.body.name }} ({{ $json.body.service }}, {{ $json.body.budget }})\n{{ $json.body.summary }}",
+        "otherOptions": {}
+      },
+      "name": "Alert sales on Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [520, 400]
+    }
+  ],
+  "connections": {
+    "Lead webhook": { "main": [[ { "node": "Add row to Google Sheet", "type": "main", "index": 0 }, { "node": "High priority?", "type": "main", "index": 0 } ]] },
+    "Add row to Google Sheet": { "main": [[ { "node": "Send AI reply with Gmail", "type": "main", "index": 0 } ]] },
+    "High priority?": { "main": [[ { "node": "Alert sales on Slack", "type": "main", "index": 0 } ], []] }
+  },
+  "settings": { "executionOrder": "v1" }
+}

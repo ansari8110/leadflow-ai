@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leads dashboard | LeadFlow AI</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="logo" href="/">⚡ LeadFlow AI</a>
+      <nav><a href="/">Try it</a><a href="/dashboard" aria-current="page">Leads dashboard</a><a href="https://github.com/ansari8110/leadflow-ai" target="_blank" rel="noopener">Code</a></nav>
+    </div>
+  </header>
+  <main class="container">
+    <section class="hero small">
+      <p class="eyebrow">Live data</p>
+      <h1>Leads dashboard</h1>
+      <p class="lead">The latest enquiries from the demo form, tagged by AI. Emails are masked for privacy.</p>
+    </section>
+    <section class="stats" id="stats"></section>
+    <section class="card">
+      <div class="table-head">
+        <h2>Recent leads</h2>
+        <div class="filters">
+          <select id="filter-priority" aria-label="Filter by priority">
+            <option value="">All priorities</option><option>High</option><option>Medium</option><option>Low</option>
+          </select>
+          <button class="btn btn-small" id="refresh">Refresh</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="leads">
+          <thead><tr><th>When</th><th>Name</th><th>Service</th><th>Budget</th><th>Intent</th><th>Priority</th><th>AI summary</th></tr></thead>
+          <tbody id="leads-body"><tr><td colspan="7" class="muted">Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer class="footer container"><p>Demo data from <a href="/">the enquiry form</a>. BrightPath Interiors is a fictional business.</p></footer>
+  <script src="dashboard.js" defer></script>
+</body>
+</html>
