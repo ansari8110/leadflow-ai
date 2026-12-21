@@ -58,4 +58,4 @@ wrangler pages dev            # uses wrangler.toml; AI calls need `wrangler logi
 Import `n8n/lead-to-sheets-gmail-slack.json` into n8n, connect your Google and Slack accounts, paste your sheet URL, and set the webhook URL as `WEBHOOK_URL` in Cloudflare. Every lead is then added to the sheet, gets the AI reply by Gmail, and hot leads ping `#sales` on Slack.
 
 ---
-Built by **Mohd Faisal Ansari** ([@ansari8110](https://github.com/ansari8110)). Want this automation for your business? Get in touch.
+Built by **Mohd Faisal Ansari** ([@ansari8110](https://github.com/ansari8110)). Want this automation for your business? Get in touch on GitHub.
