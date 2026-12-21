@@ -7,7 +7,7 @@ An AI lead automation that a small business can drop onto its website. When a cu
 3. **Saves** the lead to a database and shows it on a live **leads dashboard**
 4. **Forwards** it (optional) to n8n, Make or Zapier for Google Sheets, Gmail and Slack
 
-**Live demo:** https://leadflow-ai.pages.dev · **Dashboard:** https://leadflow-ai.pages.dev/dashboard
+**Live demo:** https://leadflow-ai-95t.pages.dev · **Dashboard:** https://leadflow-ai-95t.pages.dev/dashboard
 
 The demo uses a fictional interior design studio, *BrightPath Interiors*. The same setup works for clinics, coaching institutes, real estate, agencies and any business that gets enquiries.
 
