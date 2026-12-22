@@ -7,12 +7,30 @@ An AI lead automation that a small business can drop onto its website. When a cu
 3. **Saves** the lead to a database and shows it on a live **leads dashboard**
 4. **Forwards** it (optional) to n8n, Make or Zapier for Google Sheets, Gmail and Slack
 
-**Live demo:** https://leadflow-ai-95t.pages.dev · **Dashboard:** https://leadflow-ai-95t.pages.dev/dashboard
+### ▶️ [Try the live demo](https://leadflow-ai-95t.pages.dev) · [Open the leads dashboard](https://leadflow-ai-95t.pages.dev/dashboard)
+
+[![LeadFlow AI home page](docs/screenshots/home.jpg)](https://leadflow-ai-95t.pages.dev)
+
+![Leads dashboard with priority tags and AI summaries](docs/screenshots/dashboard.jpg)
+
+_Dashboard shown with sample data._
 
 The demo uses a fictional interior design studio, *BrightPath Interiors*. The same setup works for clinics, coaching institutes, real estate, agencies and any business that gets enquiries.
 
 ## Why businesses want this
 Leads that get a reply within minutes are far more likely to convert than leads answered the next day. This replies in a few seconds, 24/7, and tells the sales team which leads are hot.
+
+## How it works
+```mermaid
+flowchart LR
+  A[Website form] --> B[Pages Function]
+  B --> C{Checks: honeypot, rate limit}
+  C --> D[Workers AI: classify and write reply]
+  D --> E[(D1 database)]
+  E --> F[Leads dashboard]
+  E -. optional webhook .-> G[n8n: Sheets, Gmail, Slack]
+```
+The demo shows the reply on screen and does not send email. Sending happens through the optional n8n workflow.
 
 ## Tech stack
 | Part | Tech |
@@ -58,4 +76,4 @@ wrangler pages dev            # uses wrangler.toml; AI calls need `wrangler logi
 Import `n8n/lead-to-sheets-gmail-slack.json` into n8n, connect your Google and Slack accounts, paste your sheet URL, and set the webhook URL as `WEBHOOK_URL` in Cloudflare. Every lead is then added to the sheet, gets the AI reply by Gmail, and hot leads ping `#sales` on Slack.
 
 ---
-Built by **Mohd Faisal Ansari** ([@ansari8110](https://github.com/ansari8110)). Want this automation for your business? Get in touch on GitHub.
+Built by **Mohd Faisal Ansari** ([@ansari8110](https://github.com/ansari8110)). Full-stack and mobile developer in Jaipur, India, open to full-time roles and freelance work. Want this automation for your business? Get in touch on GitHub.
